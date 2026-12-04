@@ -30,7 +30,7 @@ describe('parseDiceFormula', () => {
 });
 
 describe('raceSchema', () => {
-  const valid = { id: 'czlowiek', name: 'Człowiek', source: 5 };
+  const valid = { id: 'czlowiek', name: 'Ludzie', source: 5 };
   it('accepts a valid race', () => expect(raceSchema.safeParse(valid).success).toBe(true));
   it('rejects an invalid race', () =>
     expect(raceSchema.safeParse({ ...valid, name: 'Elf' }).success).toBe(false));

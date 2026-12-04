@@ -1,0 +1,22 @@
+[
+  {
+    "id": "czlowiek",
+    "name": "Ludzie",
+    "source": 5
+  },
+  {
+    "id": "elf",
+    "name": "Leśne Elfy",
+    "source": 6
+  },
+  {
+    "id": "krasnolud",
+    "name": "Krasnoludy",
+    "source": 6
+  },
+  {
+    "id": "halfling",
+    "name": "Halflingi",
+    "source": 6
+  }
+]
