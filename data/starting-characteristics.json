@@ -1,0 +1,89 @@
+[
+  {
+    "id": "cechy-poczatkowe-ludzi",
+    "name": "Cechy początkowe ludzi",
+    "source": 5,
+    "raceId": "czlowiek",
+    "characteristics": {
+      "Sz": "k3+2",
+      "WW": "2k10+20",
+      "US": "2k10+20",
+      "S": "k3+1",
+      "Wt": "k3+1",
+      "Zw": "k3+4",
+      "I": "2k10+20",
+      "A": "1",
+      "Zr": "2k10+20",
+      "CP": "2k10+20",
+      "Int": "2k10+20",
+      "Op": "2k10+20",
+      "SW": "2k10+20"
+    }
+  },
+  {
+    "id": "cechy-poczatkowe-lesnych-elfow",
+    "name": "Cechy początkowe Leśnych Elfów",
+    "source": 5,
+    "raceId": "elf",
+    "characteristics": {
+      "Sz": "k3+2",
+      "WW": "2k10+30",
+      "US": "2k10+20",
+      "S": "k3+1",
+      "Wt": "k3+1",
+      "Zw": "k3+3",
+      "I": "2k10+50",
+      "A": "1",
+      "Zr": "2k10+30",
+      "CP": "2k10+30",
+      "Int": "2k10+40",
+      "Op": "2k10+40",
+      "SW": "2k10+30",
+      "Ogd": "2k10+20"
+    }
+  },
+  {
+    "id": "cechy-poczatkowe-krasnoludow",
+    "name": "Cechy początkowe Krasnoludów",
+    "source": 5,
+    "raceId": "krasnolud",
+    "characteristics": {
+      "Sz": "k2+2",
+      "WW": "2k10+30",
+      "US": "2k10+10",
+      "S": "k3+1",
+      "Wt": "k3+2",
+      "Zw": "k3+5",
+      "I": "2k10+10",
+      "A": "1",
+      "Zr": "2k10+10",
+      "CP": "2k10+40",
+      "Int": "2k10+20",
+      "Op": "2k10+40",
+      "SW": "2k10+40",
+      "Ogd": "2k10+10"
+    }
+  },
+  {
+    "id": "cechy-poczatkowe-halflingow",
+    "name": "Cechy początkowe Halflingów",
+    "source": 5,
+    "raceId": "halfling",
+    "characteristics": {
+      "Sz": "k2+2",
+      "WW": "2k10+10",
+      "US": "2k10+20",
+      "S": "k3",
+      "Wt": "k3",
+      "Zw": "k3+3",
+      "I": "2k10+40",
+      "A": "1",
+      "Zr": "2k10+30",
+      "CP": "2k10+10",
+      "Int": "2k10+20",
+      "Op": "2k10+10",
+      "SW": "2k10+30",
+      "Ogd": "2k10+30"
+    }
+  }
+]
