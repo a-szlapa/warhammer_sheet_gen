@@ -1,0 +1,10 @@
+- Write one instruction per sentence.
+- Use short sentences. Use active voice.
+- Use the same word for the same thing: "roll", "career", "character".
+- Never invent rules. Read /data and /rulebook.
+- Never use Math.random for dice. Use crypto.getRandomValues.
+- Never use fetch for local files. The app must work from file://.
+- Write all user-facing text in Polish.
+- Write code comments and commit messages in English.
+- Add a test for each new rule function.
+- Ask before you change a data file.

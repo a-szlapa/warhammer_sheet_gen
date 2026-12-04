@@ -1,0 +1,22 @@
+{
+  "name": "warhammer-sheet-gen",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/rules",
+    "packages/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @wfrp/web",
+    "build": "npm run build --workspace @wfrp/web",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript-eslint": "^8.19.0"
+  }
+}
