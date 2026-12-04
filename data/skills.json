@@ -1,0 +1,147 @@
+{
+  "skills": [
+    {
+      "id": "czuly-sluch",
+      "name": "Czuły słuch",
+      "source": 8,
+      "careerIds": [],
+      "raceIds": ["czlowiek", "elf", "krasnolud", "halfling"],
+      "mandatoryForRaceIds": []
+    },
+    {
+      "id": "oburecznosc",
+      "name": "Oburęczność",
+      "source": 8,
+      "careerIds": [],
+      "raceIds": ["czlowiek", "elf", "krasnolud", "halfling"],
+      "mandatoryForRaceIds": []
+    },
+    {
+      "id": "bystry-wzrok",
+      "name": "Bystry wzrok",
+      "source": 7,
+      "careerIds": [],
+      "raceIds": ["elf"],
+      "mandatoryForRaceIds": ["elf"]
+    },
+    {
+      "id": "muzykalnosc",
+      "name": "Muzykalność",
+      "source": 7,
+      "careerIds": [],
+      "raceIds": ["elf"],
+      "mandatoryForRaceIds": []
+    },
+    {
+      "id": "taniec",
+      "name": "Taniec",
+      "source": 7,
+      "careerIds": [],
+      "raceIds": ["elf"],
+      "mandatoryForRaceIds": []
+    },
+    {
+      "id": "spiew",
+      "name": "Śpiew",
+      "source": 7,
+      "careerIds": [],
+      "raceIds": ["elf"],
+      "mandatoryForRaceIds": []
+    },
+    {
+      "id": "gornictwo",
+      "name": "Górnictwo",
+      "source": 7,
+      "careerIds": [],
+      "raceIds": ["krasnolud"],
+      "mandatoryForRaceIds": ["krasnolud"]
+    },
+    {
+      "id": "kowalstwo",
+      "name": "Kowalstwo",
+      "source": 7,
+      "careerIds": [],
+      "raceIds": ["krasnolud"],
+      "mandatoryForRaceIds": []
+    },
+    {
+      "id": "metalurgia",
+      "name": "Metalurgia",
+      "source": 7,
+      "careerIds": [],
+      "raceIds": ["krasnolud"],
+      "mandatoryForRaceIds": []
+    },
+    {
+      "id": "gotowanie",
+      "name": "Gotowanie",
+      "source": 8,
+      "careerIds": [],
+      "raceIds": ["halfling"],
+      "mandatoryForRaceIds": ["halfling"]
+    },
+    {
+      "id": "specjalna-bron-proca",
+      "name": "Specjalna broń — proca",
+      "source": 8,
+      "careerIds": [],
+      "raceIds": ["halfling"],
+      "mandatoryForRaceIds": []
+    },
+    {
+      "id": "zielarstwo",
+      "name": "Zielarstwo",
+      "source": 8,
+      "careerIds": [],
+      "raceIds": ["halfling"],
+      "mandatoryForRaceIds": []
+    },
+    {
+      "id": "cichy-chod-na-wsi",
+      "name": "Cichy chód na wsi",
+      "source": 8,
+      "careerIds": [],
+      "raceIds": ["halfling"],
+      "mandatoryForRaceIds": []
+    }
+  ],
+  "tables": [
+    {
+      "id": "umiejetnosci-wojownika",
+      "name": "Tabela umiejętności Wojownika",
+      "source": 8,
+      "careerClass": "Wojownik",
+      "entries": [
+        {"min":1,"max":5,"resultId":"czuly-sluch","raceId":"czlowiek"},
+        {"min":1,"max":5,"resultId":"czuly-sluch","raceId":"elf"},
+        {"min":1,"max":5,"resultId":"czuly-sluch","raceId":"krasnolud"},
+        {"min":1,"max":5,"resultId":"czuly-sluch","raceId":"halfling"},
+        {"min":6,"max":10,"resultId":"oburecznosc","raceId":"czlowiek"},
+        {"min":6,"max":10,"resultId":"oburecznosc","raceId":"elf"},
+        {"min":6,"max":10,"resultId":"oburecznosc","raceId":"krasnolud"},
+        {"min":6,"max":10,"resultId":"oburecznosc","raceId":"halfling"}
+      ]
+    },
+    {
+      "id": "umiejetnosci-rangera",
+      "name": "Tabela umiejętności Rangera",
+      "source": 8,
+      "careerClass": "Ranger",
+      "entries": []
+    },
+    {
+      "id": "umiejetnosci-lotra",
+      "name": "Tabela umiejętności Łotra",
+      "source": 8,
+      "careerClass": "Łotr",
+      "entries": []
+    },
+    {
+      "id": "umiejetnosci-uczonego",
+      "name": "Tabela umiejętności Uczonego",
+      "source": 8,
+      "careerClass": "Uczeni",
+      "entries": []
+    }
+  ]
+}
