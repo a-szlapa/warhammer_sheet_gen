@@ -68,6 +68,7 @@ export const diceTableEntrySchema = z
     min: z.number().int().min(1),
     max: z.number().int().min(1),
     resultId: idSchema,
+    raceId: idSchema.optional(),
   })
   .refine((entry) => entry.max >= entry.min, 'Max musi być większy lub równy Min');
 
