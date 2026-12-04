@@ -1,0 +1,9 @@
+[
+  {
+    "id": "ruch-czlowieka",
+    "name": "Ruch człowieka",
+    "source": 4,
+    "speed": 4,
+    "metersPerRound": 8
+  }
+]
