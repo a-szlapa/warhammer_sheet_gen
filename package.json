@@ -10,6 +10,7 @@
     "dev": "npm run dev --workspace @wfrp/web",
     "build": "npm run build --workspace @wfrp/web",
     "test": "npm run test --workspaces --if-present",
+    "validate-data": "npm run validate-data --workspace @wfrp/rules",
     "lint": "eslint ."
   },
   "devDependencies": {
