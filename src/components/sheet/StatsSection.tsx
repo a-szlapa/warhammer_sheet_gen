@@ -5,6 +5,7 @@ import {
   describeMinimum,
   getStatMinimums,
 } from "@/rules/engine";
+import { getCareerStatBonuses } from "@/rules/careerStatBonuses";
 import { RACES } from "@/rules/races";
 import { useCharacterStore, useSelectedCharacter } from "@/store/useCharacterStore";
 
@@ -54,6 +55,8 @@ export function StatsSection() {
         stats={character.stats}
         formulas={RACES[character.race].stats}
         minimums={minimums}
+        bonuses={getCareerStatBonuses(character.charClass, character.career)}
+        bonusLabel={character.career}
         onReroll={(key) => {
           const result = rerollStat(key);
           return result.ok ? null : result.reason;

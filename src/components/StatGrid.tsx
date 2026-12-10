@@ -11,6 +11,10 @@ interface StatGridProps {
   formulas: Record<StatKey, string>;
   /** Optional class prerequisites; stats with a minimum are highlighted. */
   minimums?: Partial<Record<StatKey, number>>;
+  /** Optional bonuses added to the displayed stat values. */
+  bonuses?: Partial<Record<StatKey, number>>;
+  /** Name of the source granting the displayed bonuses. */
+  bonusLabel?: string;
   /** Called when the user chooses to reroll one stat. */
   onReroll: (key: StatKey) => string | null | void;
   /** Called with the new value after manual entry. */
@@ -22,6 +26,8 @@ export function StatGrid({
   stats,
   formulas,
   minimums,
+  bonuses,
+  bonusLabel,
   onReroll,
   onSet,
 }: StatGridProps) {
@@ -82,11 +88,15 @@ export function StatGrid({
     short: string,
     currentValue: number,
     minimum: number | undefined,
+    bonus: number,
+    bonusLabel: string | undefined,
   ) => {
     const value = await promptNumber({
       title: `Zmień ${short}`,
-      label: `Nowa wartość dla ${short}${
+      label: `Nowa wartość${bonus !== 0 ? " bazowa" : ""} dla ${short}${
         minimum !== undefined ? ` (min. ${minimum})` : ""
+      }${
+        bonus !== 0 && bonusLabel ? ` (premia ${bonusLabel}: +${bonus})` : ""
       }:`,
       initial: currentValue,
       min: minimum ?? 0,
@@ -102,9 +112,20 @@ export function StatGrid({
       {STAT_KEYS.map(({ key, short, full }) => {
         const formula = formulas[key];
         const currentValue = stats[key];
+        const bonus = bonuses?.[key] ?? 0;
+        const effectiveValue = currentValue + bonus;
         const minimum = minimums?.[key];
         const hasMinimum = minimum !== undefined;
         const flashing = flashingKeys.has(key);
+        const title = [
+          `Wzór: ${formula}`,
+          bonus !== 0
+            ? `wartość: ${currentValue} + ${bonus}${bonusLabel ? ` (${bonusLabel})` : ""} = ${effectiveValue}`
+            : null,
+          hasMinimum ? `wymagane przez klasę: ≥ ${minimum}` : null,
+        ]
+          .filter(Boolean)
+          .join(" • ");
 
         return (
           <div
@@ -126,15 +147,15 @@ export function StatGrid({
                 <Button
                   {...props}
                   size="sm"
-                  aria-label={`Zmień cechę ${short}: ${currentValue}`}
-                  title={
-                    hasMinimum
-                      ? `Wzór: ${formula} • wymagane przez klasę: ≥ ${minimum}`
-                      : `Wzór: ${formula}`
-                  }
+                  aria-label={`Zmień cechę ${short}: ${effectiveValue}${
+                    bonus !== 0
+                      ? ` (${currentValue} + ${bonus}${bonusLabel ? `, ${bonusLabel}` : ""})`
+                      : ""
+                  }`}
+                  title={title}
                   className="min-h-[38px] w-full px-2 text-[15px] font-bold"
                 >
-                  {currentValue}
+                  {effectiveValue}
                 </Button>
               )}
               items={[
@@ -147,10 +168,23 @@ export function StatGrid({
                 {
                   label: "Wpisz wartość ręcznie...",
                   onSelect: () =>
-                    void editStat(key, short, currentValue, minimum),
+                    void editStat(
+                      key,
+                      short,
+                      currentValue,
+                      minimum,
+                      bonus,
+                      bonusLabel,
+                    ),
                 },
               ]}
             />
+            {bonus !== 0 && (
+              <span className="mt-1 block text-[10px] leading-tight text-slate-600">
+                {currentValue} + {bonus} = {effectiveValue}
+                {bonusLabel ? ` (${bonusLabel})` : ""}
+              </span>
+            )}
             {hasMinimum && (
               <span className="mt-1 block text-[10px] leading-none text-amber-700">
                 min. {minimum}

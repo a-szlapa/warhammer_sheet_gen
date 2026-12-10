@@ -50,6 +50,33 @@ afterEach(() => {
 });
 
 describe("StatsSection", () => {
+  it("adds a career bonus to the displayed stat without changing its base value", () => {
+    const character = makeCharacter();
+    character.career = "Zabijaka";
+    const id = characterRepository.insert(character);
+    useCharacterStore.getState().init();
+    render(
+      <DialogProvider>
+        <StatsSection />
+      </DialogProvider>,
+    );
+
+    expect(
+      screen.getByRole("button", {
+        name: "Zmień cechę WW: 40 (30 + 10, Zabijaka)",
+      }).textContent,
+    ).toBe("40");
+    const wwLabel = screen.getByText("WW", { exact: true });
+    const wwCell = wwLabel.parentElement?.parentElement;
+    if (!wwCell) {
+      throw new Error("Nie znaleziono komórki cechy WW.");
+    }
+    expect(
+      within(wwCell).getByText("30 + 10 = 40 (Zabijaka)"),
+    ).toBeTruthy();
+    expect(characterRepository.get(id)?.stats.ww).toBe(30);
+  });
+
   it("shows a rerolled stat value immediately from the updated store", () => {
     setRng(() => 0.999999);
     characterRepository.insert(makeCharacter());
@@ -73,7 +100,7 @@ describe("StatsSection", () => {
       }),
     );
 
-    expect(wwButton.textContent).toBe("40");
+    expect(wwButton.textContent).toBe("50");
     expect(characterRepository.get(1)?.stats.ww).toBe(40);
   });
 
